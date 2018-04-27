@@ -32,12 +32,11 @@ class MB_Relationships_Query_Normalizer {
 	 * @param array $args Query arguments.
 	 */
 	public function normalize( &$args ) {
-		$direction         = isset( $args['from'] ) ? 'from' : 'to';
-		$args['direction'] = $direction;
-
+		$direction        = isset( $args['from'] ) ? 'from' : 'to';
 		$relationship     = $this->factory->get( $args['id'] );
 		$args['id_field'] = $relationship->get_db_field( $direction );
 
+		$args['direction'] = $direction;
 		$items         = $args[ $direction ];
 		$items         = $this->get_ids( $items, $args['id_field'] );
 		$args['items'] = $items;
