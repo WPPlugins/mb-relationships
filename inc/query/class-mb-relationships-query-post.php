@@ -49,7 +49,11 @@ class MB_Relationships_Query_Post {
 		$query->set( 'relationship', $args );
 
 		$query->relationship_query = new MB_Relationships_Query( $args );
-		$query->set( 'post_type', 'any' );
+
+		$post_type = $query->get( 'post_type' );
+		if ( ! $post_type ) {
+			$query->set( 'post_type', 'any' );
+		}
 		$query->set( 'suppress_filters', false );
 		$query->set( 'ignore_sticky_posts', true );
 
@@ -88,14 +92,20 @@ class MB_Relationships_Query_Post {
 	 * @return array
 	 */
 	public function query( $args, $query_vars, $relationship ) {
-		$query_vars = wp_parse_args( $query_vars, array(
-			'relationship' => $args,
-		) );
-		$query_vars = wp_parse_args( $query_vars, array(
-			'nopaging'            => true,
-			'suppress_filters'    => false,
-			'ignore_sticky_posts' => true,
-		) );
+		$query_vars = wp_parse_args(
+			$query_vars,
+			array(
+				'relationship' => $args,
+			)
+		);
+		$query_vars = wp_parse_args(
+			$query_vars,
+			array(
+				'nopaging'            => true,
+				'suppress_filters'    => false,
+				'ignore_sticky_posts' => true,
+			)
+		);
 		$query      = new WP_Query( $query_vars );
 		return $query->posts;
 	}
