@@ -3,7 +3,7 @@
  * Plugin Name:      MB Relationships
  * Plugin URI:       https://metabox.io/plugins/mb-relationships/
  * Description:      Create many-to-many relationships between posts, users, terms, etc.
- * Version:          1.12.2
+ * Version:          1.12.3
  * Author:           MetaBox.io
  * Author URI:       https://metabox.io
  * License:          GPL2+
@@ -13,7 +13,9 @@
  */
 
 // Prevent loading this file directly.
-defined( 'ABSPATH' ) || die;
+if ( ! defined( 'ABSPATH' ) ) {
+	return;
+}
 
 if ( ! class_exists( 'MBR_Loader' ) ) {
 	require __DIR__ . '/inc/loader.php';
